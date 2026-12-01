@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html ng-app="hnApp" ng-controller="MainCtrl" lang="{{lang}}" dir="{{dir}}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HN Trucks</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" ng-href="{{bootstrapCss}}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.8.3/angular.min.js"></script>
+  <script src="js/app.js"></script>
+</head>
+<body ng-cloak>
+
+  <site-navbar page="contact"></site-navbar>
+
+  <div class="page-header"><h1>{{t.contact}}</h1></div>
+
+  <section class="section">
+    <div class="container">
+      <div class="card-box mx-auto" style="max-width: 480px;" reveal>
+        <i class="fa-solid fa-message"></i>
+        <p>{{t.contactText}}</p>
+        <div class="d-grid gap-3">
+          <!-- WhatsApp: one number = direct chat, more than one = menu to choose -->
+          <a class="btn btn-black btn-lg" ng-if="numbers.length == 1" ng-href="https://wa.me/{{numbers[0]}}" target="_blank">
+            <i class="fa-brands fa-whatsapp me-2"></i>{{t.whatsapp}}
+          </a>
+          <div class="dropdown d-grid" ng-if="numbers.length > 1">
+            <button class="btn btn-black btn-lg" data-bs-toggle="dropdown">
+              <i class="fa-brands fa-whatsapp me-2"></i>{{t.whatsapp}}
+            </button>
+            <ul class="dropdown-menu w-100 text-center">
+              <li ng-repeat="n in numbers"><a class="dropdown-item py-2" dir="ltr" ng-href="https://wa.me/{{n}}" target="_blank">{{format(n)}}</a></li>
+            </ul>
+          </div>
+          <!-- Email: opens Gmail with a new message to our address -->
+          <a class="btn btn-black btn-lg" ng-href="{{gmailLink}}" target="_blank">
+            <i class="fa-solid fa-envelope me-2"></i>{{t.email}}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <site-footer></site-footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
